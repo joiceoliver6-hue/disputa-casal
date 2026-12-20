@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disputa do casal</title>
+<meta name="theme-color" content="#0b1f4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Disputa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0f1b3d);--ink:light-dark(#0b1f4b,#e9eefc);--soft:light-dark(#5a6788,#9fb0d8);
+--line:light-dark(#dfe4f0,#1f2c55);--band:#0b1f4b;--a:#e0115f;--b:#1f8fff;--cell:light-dark(#f1f3f9,#14224a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+header{background:var(--band);color:#fff;padding:12px 16px 22px}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:900}
+header p{margin:8px 0 0;color:#c4cff0;max-width:62ch}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+.sum div{background:#132a63;border-radius:10px;padding:14px 16px}
+.sum span{display:block;font-size:14px;color:#b4c2ea}
+.sum b{font:900 clamp(26px,3.6vw,36px)/1.1 "Red Hat Display",sans-serif}
+.sum .hot b{color:#ff4d8d}
+.meter{height:10px;background:#1f3a7d;border-radius:6px;margin-top:16px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0;transition:width .4s}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{flex:1 1 200px;min-height:52px;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font:700 17px "Red Hat Display",sans-serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:0 16px;gap:8px}
+.tabs button small{font:500 14px "Red Hat Text",sans-serif;color:var(--soft)}
+.tabs button[aria-selected=true]{border-color:var(--c);box-shadow:inset 0 -4px 0 var(--c)}
+.person{display:grid;gap:16px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.top label{font-size:14px;color:var(--soft);display:grid;gap:4px}
+.top input{font:700 18px "Red Hat Display",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.stats{display:flex;gap:20px;flex-wrap:wrap}
+.stats div span{display:block;font-size:13px;color:var(--soft)}
+.stats b{font:900 24px "Red Hat Display",sans-serif}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:0;font:700 15px "Red Hat Text",sans-serif;cursor:pointer;background:var(--c);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c,#e0115f);outline-offset:2px}
+.tables{display:grid;gap:16px}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tbl h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tbl h3 small{font:500 14px "Red Hat Text",sans-serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.grid button{aspect-ratio:1;min-height:36px;border:0;border-radius:6px;background:var(--cell);color:var(--ink);font:700 clamp(12px,1.6vw,15px) "Red Hat Display",sans-serif;cursor:pointer;padding:0;transition:transform .1s}
+.grid button:hover{transform:scale(1.07)}
+.grid button.on{background:var(--c);color:#fff}
+.grid button.last{outline:3px solid light-dark(#0b1f4b,#fff);outline-offset:1px}
+.hist{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.hist h3{font-size:19px;margin-bottom:8px}
+.hist ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hist li{background:var(--cell);border-radius:20px;padding:4px 12px;font-size:14px}
+.hist li b{color:var(--c)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.side{border-radius:12px;padding:16px;background:#132a63;position:relative}
+.side.p1{border-left:6px solid var(--a)}.side.p2{border-right:6px solid var(--b);text-align:right}
+.side .nm{font:700 clamp(17px,2.4vw,22px) "Red Hat Display",sans-serif;overflow-wrap:anywhere}
+.side .val{font:900 clamp(26px,4.4vw,44px)/1.05 "Red Hat Display",sans-serif;margin-top:4px}
+.side.p1 .val{color:#ff4d8d}.side.p2 .val{color:#5cb0ff}
+.side .sub{font-size:14px;color:#b4c2ea}
+.crown{display:inline-block;background:#ffc83d;color:#0b1f4b;font:900 12px "Red Hat Text",sans-serif;padding:3px 8px;border-radius:20px;margin-bottom:6px}
+.vsx{font:900 clamp(24px,4vw,40px) "Red Hat Display",sans-serif;color:#ffc83d}
+.tug{display:flex;height:16px;border-radius:8px;overflow:hidden;margin-top:16px;background:#1f3a7d}
+.tug i{display:block;height:100%;transition:width .4s}.tug .l{background:var(--a)}.tug .r{background:var(--b);margin-left:auto}
+.lead{margin:12px 0 0;font:700 clamp(17px,2.4vw,21px) "Red Hat Display",sans-serif;text-align:center}
+.mini{margin:6px 0 0;text-align:center;font-size:14px;color:#b4c2ea}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:22px;margin-bottom:12px}
+.lane{margin:10px 0}
+.lane .lb{display:flex;justify-content:space-between;font-size:14px;font-weight:700;gap:8px}
+.track{position:relative;height:30px;background:var(--cell);border-radius:15px;margin-top:4px;border-right:4px dashed light-dark(#0b1f4b,#fff)}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:15px;transition:width .4s}
+.track b{position:absolute;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid;display:grid;place-items:center;font:900 12px "Red Hat Display",sans-serif;color:#0b1f4b;transition:left .4s}
+.rounds{width:100%;border-collapse:collapse;font-size:15px}
+.rounds td,.rounds th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+.rounds td:first-child,.rounds th:first-child{text-align:left}
+.rounds .w{font-weight:900}
+.pts{display:flex;justify-content:space-around;margin-top:12px;font:900 30px "Red Hat Display",sans-serif}
+.pts span{display:block;font:500 13px "Red Hat Text",sans-serif;color:var(--soft);text-align:center}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.badge{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;opacity:.45}
+.badge.got{opacity:1;border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.badge b{display:block;font:700 15px "Red Hat Display",sans-serif}
+.dots{display:flex;gap:4px;margin-top:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--cell)}
+@media(max-width:560px){.vs{gap:6px}.side{padding:10px}.side .val{font-size:24px}.side .sub{font-size:12px}.vsx{font-size:20px}.crown{font-size:10px}}
+.taunt{margin:10px auto 0;max-width:640px;text-align:center;background:#ffc83d;color:#0b1f4b;font:700 16px "Red Hat Text",sans-serif;padding:10px 14px;border-radius:10px}
+.taunt:empty{display:none}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.strip div{background:#132a63;border-radius:10px;padding:12px 14px;font-size:15px;color:#dbe3fb}
+.strip b{color:#fff}
+.card label{display:grid;gap:4px;font-size:14px;color:var(--soft);margin-top:12px}
+.card input{font:600 16px "Red Hat Text",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.count div{flex:1 1 70px;background:var(--cell);border-radius:10px;padding:10px;text-align:center}
+.count b{display:block;font:900 clamp(26px,4vw,36px)/1.1 "Red Hat Display",sans-serif}
+.count span{font-size:13px;color:var(--soft)}
+.res{margin:12px 0 0;font-weight:700}
+.mvs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mvs div{border-radius:10px;padding:12px;background:var(--cell)}
+.mvs span{display:block;font-size:14px;font-weight:700}
+.mvs b{font:900 clamp(22px,3vw,30px) "Red Hat Display",sans-serif}
+.mtaunt{margin:10px 0 0;font-weight:700;color:var(--a)}
+.mtaunt:empty{display:none}
+.mhist{list-style:none;margin:12px 0 0;padding:0;font-size:14px;display:grid;gap:6px}
+.mhist li{border-top:1px solid var(--line);padding-top:6px}
+.small{font-size:13px;color:var(--soft);margin:8px 0 0}
+.ptaunt{background:#ffc83d;color:#0b1f4b;border-radius:12px;padding:14px 16px;font:700 17px "Red Hat Display",sans-serif}
+.appbar{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;padding:8px 16px;border-bottom:1px solid #1f3a7d}
+.abar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;max-width:1240px;margin:0 auto}
+#quem{font-size:14px;color:#c4cff0}
+.login{position:fixed;inset:0;z-index:20;background:var(--band);color:#fff;display:grid;place-items:center;padding:16px;overflow:auto}
+.login[hidden]{display:none}
+.login form{width:min(400px,100%);display:grid;gap:12px;--c:#e0115f}
+.login h1{font-size:40px}.login p{margin:0;color:#c4cff0}
+.login label{display:grid;gap:4px;font-size:14px;color:#c4cff0}
+.login input{font:16px "Red Hat Text",sans-serif;padding:12px;border-radius:8px;border:1px solid #2a4590;background:#132a63;color:#fff;min-height:48px}
+.login .btn{min-height:50px;font-size:17px}.login .btn.ghost{color:#fff;border-color:#2a4590}
+.brand{font:900 20px "Red Hat Display",sans-serif}
+main{padding:0 0 calc(84px + env(safe-area-inset-bottom))}
+.pad{padding:16px}
+.screen[hidden]{display:none}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav button{min-height:62px;border:0;background:none;color:var(--soft);font:700 13px "Red Hat Text",sans-serif;display:grid;justify-items:center;align-content:center;gap:3px;cursor:pointer}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.nav button[aria-current=page]{color:var(--a)}
+.pick{background:var(--band);color:#fff;border-radius:12px;padding:16px}
+.pick h2{font-size:24px}.pick p{margin:6px 0 12px;color:#c4cff0}
+.pickb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.pickb .btn{min-height:52px;font-size:17px}
+.ro{margin:0;background:var(--cell);border-radius:10px;padding:10px 14px;font-weight:700}
+.lockd .grid button{cursor:default}.lockd .grid button:hover{transform:none}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--band);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="appbar"><div class="abar"><span class="brand">Disputa do casal</span><span id="quem"></span></div></div>
+<div class="login" id="login" hidden><form id="lform">
+<h1>Disputa do casal</h1><p id="lmsg">Entre com seu email e senha. Na primeira vez, toque em “Criar conta”.</p>
+<label>Email<input type="email" id="lemail" autocomplete="email" required></label>
+<label>Senha<input type="password" id="lsenha" autocomplete="current-password" minlength="6" required></label>
+<button class="btn" type="submit" id="lentrar">Entrar</button>
+<button class="btn ghost" type="button" id="lcriar">Criar conta</button>
+</form></div>
+<main>
+<section class="screen" id="s-placar">
+<header><div class="wrap">
+<div class="vs" id="vs"></div>
+<div class="tug"><i class="l" id="tl"></i><i class="r" id="tr"></i></div>
+<p class="lead" id="lead"></p>
+<p class="mini" id="mini"></p>
+<p class="taunt" id="taunt"></p>
+<div class="strip"><div id="cd"></div><div id="bet"></div></div>
+</div></header>
+<div class="wrap pad"><div class="board">
+<div class="card"><h2>Corrida até R$ 20.100</h2><div id="race"></div></div>
+<div class="card"><h2>Placar total: rodadas</h2><div id="rounds"></div></div>
+</div></div>
+</section>
+<section class="screen" id="s-numeros" hidden><div class="wrap pad">
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="person" id="person"></div>
+</div></section>
+<section class="screen" id="s-mes" hidden><div class="wrap pad"><div class="board">
+<div class="card"><h2 id="mtit">Placar do mês</h2><div id="mes"></div>
+<label>Prêmio do mês: quem guardar menos paga…<input id="premio" maxlength="60" placeholder="ex.: jantar, cinema, massagem"></label></div>
+<div class="card"><h2>Meses anteriores</h2><ul class="mhist" id="mhist"></ul><p class="small" id="mvazio">Os meses encerrados aparecem aqui, com quem venceu e quem pagou a aposta.</p></div>
+</div></div></section>
+<section class="screen" id="s-ajustes" hidden><div class="wrap pad"><div class="board">
+<div class="card"><h2>Como funciona</h2><p style="margin:0">Cada um tem os números de 1 a 200. Marque um número na tela Números ao depositar aquele valor em reais. Quem guardar mais até o prazo final vence; todo mês, quem guardar menos paga o prêmio do mês.</p></div>
+<div class="card"><h2>Jogadores</h2>
+<label>Nome da pessoa 1 (rosa)<input id="nome-p1" maxlength="30"></label>
+<label>Nome da pessoa 2 (azul)<input id="nome-p2" maxlength="30"></label></div>
+<div class="card"><h2>Prazo final</h2><div class="count" id="cd2"></div><p class="res" id="res"></p>
+<label>Data do prazo final<input type="date" id="prazo"></label>
+<p class="small">Quem tiver mais guardado no fim desse dia vence a disputa.</p></div>
+<div class="card"><h2>Conta e app</h2>
+<p>Você entrou como <b id="memail"></b>.</p>
+<p>Para ter na tela inicial do celular: no iPhone, abra no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. No Android, abra no Chrome, toque no menu ⋮ e depois em “Adicionar à tela inicial”.</p>
+<button class="btn ghost" id="sair">Sair da conta</button>
+<p class="note" id="status">Carregando…</p></div>
+</div></div></section>
+</main>
+<nav class="nav" id="nav">
+<button data-s="placar" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0zM4 5h3v2a3 3 0 0 1-3-2zM20 5h-3v2a3 3 0 0 0 3-2zM12 12v4M8 20h8v-2H8z"/></svg>Placar</button>
+<button data-s="numeros"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Números</button>
+<button data-s="mes"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Mês</button>
+<button data-s="ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ajustes</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+// ===== CONFIGURAÇÃO: cole aqui os dados do seu projeto Supabase (Settings → API) =====
+const SUPABASE_URL = "https://lkmbobstssltzrqcdetd.supabase.co";        // ex.: https://abcdefgh.supabase.co
+const SUPABASE_KEY = "sb_publishable_WAt_0wrtv5kqwt4sfcjFSA_4vaT56MK";  // a chave "anon public" (pode ficar no site)
+// =====================================================================================
+{
+const TOTAL=20100, COL={p1:'#e0115f',p2:'#1f8fff'};
+const st={p1:{nome:'Pessoa 1',marcados:[]},p2:{nome:'Pessoa 2',marcados:[]}};
+let cur='p1', db=null, lastMark={p1:null,p2:null};
+const cfg={prazo:'',premios:{}};
+let me=null,mySlot=null,lock=false;const dono={p1:null,p2:null},legado={p1:null,p2:null},jog={};
+const podeMarcar=k=>!lock||k===mySlot;
+const limpa=(d,fb)=>({nome:String(d&&d.nome||fb),marcados:Array.isArray(d&&d.marcados)?d.marcados.map(Number).filter(n=>n>=1&&n<=200):[],datas:d&&d.datas&&typeof d.datas==='object'?{...d.datas}:{}});
+function montar(){
+  ['p1','p2'].forEach(k=>{
+    const ds=Object.values(jog).filter(d=>d.slot===k).sort((a,b)=>(a.desde||0)-(b.desde||0));
+    if(ds.length){dono[k]=ds[0].uid;st[k]=limpa(ds[0],st[k].nome)}
+    else{dono[k]=null;if(legado[k])st[k]=limpa(legado[k],st[k].nome)}
+  });
+  const ant=mySlot;mySlot=dono.p1===me&&me?'p1':dono.p2===me&&me?'p2':null;
+  if(mySlot&&mySlot!==ant)cur=mySlot;
+}
+const mk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const mesNome=k=>{const[y,m]=k.split('-');return new Date(+y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})};
+const somaMes=(k,key)=>st[k].marcados.reduce((a,n)=>{const t=(st[k].datas||{})[n];return a+(t&&mk(new Date(t))===key?n:0)},0);
+const TAUNTS=[
+ (L,W,d)=>L+', '+W+' está te deixando para trás!',
+ (L,W,d)=>W+' já está '+d+' na frente. Vai deixar barato, '+L+'?',
+ (L,W,d)=>'Acorda, '+L+'! O cofrinho de '+W+' não para de crescer.',
+ (L,W,d)=>L+', desse jeito quem vai pagar a aposta é você.',
+ (L,W,d)=>W+' manda lembranças lá da frente, '+L+'.',
+ (L,W,d)=>L+', ainda dá para virar… mas tem que depositar hoje!'];
+const taunt=(l,w,d,seed)=>TAUNTS[seed%TAUNTS.length](st[l].nome,st[w].nome,brl(d));
+const seed=()=>new Date().getDate()+st.p1.marcados.length+st.p2.marcados.length;
+const $=id=>document.getElementById(id);
+const brl=n=>'R$ '+n.toLocaleString('pt-BR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const soma=k=>st[k].marcados.reduce((a,b)=>a+b,0);
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+const BADGES=[
+ ['Primeiro passo','1º depósito',p=>p.marcados.length>=1],
+ ['R$ 1 mil','Guardou R$ 1.000',(p,v)=>v>=1000],
+ ['R$ 5 mil','Guardou R$ 5.000',(p,v)=>v>=5000],
+ ['Metade','Guardou R$ 10.050',(p,v)=>v>=10050],
+ ['Graúdo','Marcou um número acima de 190',p=>p.marcados.some(n=>n>190)],
+ ['50 números','Marcou 50 números',p=>p.marcados.length>=50],
+ ['100 números','Marcou 100 números',p=>p.marcados.length>=100],
+ ['Campeão','Chegou aos R$ 20.100',(p,v)=>v>=TOTAL]];
+const nome=k=>esc(st[k].nome);
+let prevLeader=null,quiet=Date.now()+5000;
+function medalhas(k){const v=soma(k);return BADGES.filter(b=>b[2](st[k],v)).length}
+function renderTop(){
+  const v1=soma('p1'),v2=soma('p2'),s=v1+v2,d=Math.abs(v1-v2);
+  const lider=v1===v2?null:(v1>v2?'p1':'p2');
+  const side=k=>{const v=soma(k),m=st[k].marcados.length;return `<div class="side ${k}">${lider===k?'<span class="crown">NA FRENTE</span>':''}<div class="nm">${nome(k)}</div><div class="val">${brl(v)}</div><div class="sub">${m} ${m===1?'número':'números'} · ${Math.floor(v/TOTAL*100)}% da meta · ${medalhas(k)} ${medalhas(k)===1?'conquista':'conquistas'}</div></div>`};
+  $('vs').innerHTML=side('p1')+'<div class="vsx">VS</div>'+side('p2');
+  const sh=s?v1/s*100:50;
+  $('tl').style.width=sh+'%';$('tr').style.width=(100-sh)+'%';
+  $('lead').textContent=!s?'Ninguém depositou ainda. Quem começa?':!lider?'Empate! Os dois guardaram '+brl(v1)+'.':st[lider].nome+' está na frente por '+brl(d)+'.';
+  $('mini').textContent='Juntos: '+brl(s)+' de '+brl(TOTAL*2)+' · faltam '+brl(TOTAL*2-s);
+  $('taunt').textContent=lider?taunt(lider==='p1'?'p2':'p1',lider,d,seed()):'';
+  // mes
+  const key=mk(new Date()),m1=somaMes('p1',key),m2=somaMes('p2',key),ml=m1===m2?null:(m1>m2?'p1':'p2');
+  const hoje=new Date(),fimMes=new Date(hoje.getFullYear(),hoje.getMonth()+1,0).getDate()-hoje.getDate();
+  const premio=cfg.premios[key]||'';
+  $('mtit').textContent='Placar de '+mesNome(key);
+  $('mes').innerHTML=`<div class="mvs">${['p1','p2'].map(k=>`<div style="border-left:5px solid ${COL[k]}"><span>${nome(k)}${ml===k?' · na frente':''}</span><b style="color:${COL[k]}">${brl(k==='p1'?m1:m2)}</b></div>`).join('')}</div>
+   <p class="small">${fimMes?'Faltam '+fimMes+(fimMes>1?' dias':' dia')+' para fechar o mês.':'Último dia do mês!'}</p>
+   <p class="mtaunt">${ml?esc(taunt(ml==='p1'?'p2':'p1',ml,Math.abs(m1-m2),seed()+3)):''}</p>`;
+  $('bet').innerHTML=premio?`Aposta de ${esc(mesNome(key))}: quem guardar menos paga <b>${esc(premio)}</b>${ml?' · por enquanto, quem paga é '+nome(ml==='p1'?'p2':'p1'):''}`:`Aposta de ${esc(mesNome(key))}: escreva o prêmio no placar do mês.`;
+  if(document.activeElement!==$('premio'))$('premio').value=premio;
+  ['p1','p2'].forEach(k=>{const i=$('nome-'+k);if(document.activeElement!==i)i.value=st[k].nome;i.disabled=!podeMarcar(k)});
+  if(document.activeElement!==$('prazo'))$('prazo').value=cfg.prazo||'';
+  const meses=new Set(Object.keys(cfg.premios));
+  ['p1','p2'].forEach(k=>Object.values(st[k].datas||{}).forEach(t=>meses.add(mk(new Date(t)))));
+  $('mhist').innerHTML=[...meses].filter(x=>x<key).sort().reverse().map(x=>{const a=somaMes('p1',x),b=somaMes('p2',x),w=a===b?null:(a>b?'p1':'p2');
+    return `<li><b>${esc(mesNome(x))}:</b> ${w?nome(w)+' venceu':'empate'} (${brl(a)} × ${brl(b)})${cfg.premios[x]?' · '+(w?nome(w==='p1'?'p2':'p1')+' paga ':'prêmio: ')+esc(cfg.premios[x]):''}</li>`}).join('');
+  $('mvazio').hidden=!!$('mhist').children.length;
+  tick();
+  if(prevLeader&&lider&&lider!==prevLeader&&Date.now()>quiet)toast(st[lider].nome+' passou na frente!');
+  if(lider)prevLeader=lider;
+  // corrida
+  $('race').innerHTML=['p1','p2'].map(k=>{const v=soma(k),pc=Math.min(100,v/TOTAL*100);return `<div class="lane"><div class="lb"><span>${nome(k)}</span><span>${brl(v)} · faltam ${brl(TOTAL-v)}</span></div><div class="track"><i style="width:${pc}%;background:${COL[k]}"></i><b style="left:clamp(13px,${pc}%,calc(100% - 13px));border-color:${COL[k]}">${esc((st[k].nome.trim()[0]||'?').toUpperCase())}</b></div></div>`}).join('');
+  // rodadas
+  const R=[
+   ['Total guardado',soma('p1'),soma('p2'),brl],
+   ['Mês atual',m1,m2,brl],
+   ['Mais depósitos',st.p1.marcados.length,st.p2.marcados.length,String],
+   ['Maior depósito',Math.max(0,...st.p1.marcados),Math.max(0,...st.p2.marcados),brl],
+   ['Conquistas',medalhas('p1'),medalhas('p2'),String]];
+  let p1=0,p2=0;
+  const rows=R.map(([n,a,b,f])=>{let w='';if(a>b){p1++;w='p1'}else if(b>a){p2++;w='p2'}
+    return `<tr><td>${n}</td><td class="${w==='p1'?'w':''}" style="color:${w==='p1'?COL.p1:'inherit'}">${f(a)}</td><td class="${w==='p2'?'w':''}" style="color:${w==='p2'?COL.p2:'inherit'}">${f(b)}</td></tr>`}).join('');
+  $('rounds').innerHTML=`<table class="rounds"><tr><th>Rodada</th><th style="color:${COL.p1}">${nome('p1')}</th><th style="color:${COL.p2}">${nome('p2')}</th></tr>${rows}</table>
+   <div class="pts"><div style="color:${COL.p1}">${p1}<span>pontos de ${nome('p1')}</span></div><div style="color:${COL.p2}">${p2}<span>pontos de ${nome('p2')}</span></div></div>`;
+  $('tabs').innerHTML=['p1','p2'].map(k=>`<button role="tab" id="tab-${k}" aria-selected="${k===cur}" style="--c:${COL[k]}" data-k="${k}">${nome(k)}${lock&&k===mySlot?' (você)':''}${lider===k?' (na frente)':''}<small>${brl(soma(k))}</small></button>`).join('');
+}
+
+function tabela(k){
+  const set=new Set(st[k].marcados),n=set.size,s=soma(k);
+  let cells='';
+  for(let i=1;i<=200;i++)cells+=`<button class="${set.has(i)?'on':''}${lastMark[k]===i?' last':''}" data-n="${i}" aria-pressed="${set.has(i)}" aria-label="R$ ${i}">${i}</button>`;
+  return `<div class="tbl"><h3>Números de 1 a 200<small>${n}/200 · ${brl(s)} de ${brl(TOTAL)}</small></h3><div class="grid">${cells}</div></div>`;
+}
+
+function renderPerson(){
+  const k=cur,p=st[k],s=soma(k);
+  const hist=p.marcados.slice(-12).reverse();
+  $('person').style.setProperty('--c',COL[k]);
+  const o=k==='p1'?'p2':'p1',dd=soma(o)-s,ro=!podeMarcar(k);
+  const escolha=lock&&!mySlot?`<div class="pick"><h2>Quem é você?</h2><p>Escolha uma vez. Depois, só você marca números na sua tabela.</p><div class="pickb">${['p1','p2'].map(x=>`<button class="btn" style="--c:${COL[x]}" data-eu="${x}" ${dono[x]?'disabled':''}>${dono[x]?nome(x)+' (já escolhido)':'Sou '+nome(x)}</button>`).join('')}</div></div>`:'';
+  $('person').innerHTML=`${escolha}${lock&&ro?`<p class="ro">${mySlot?'Esta é a tabela de '+nome(k)+'. Você só pode acompanhar.':'Escolha quem você é acima para começar a marcar.'}</p>`:''}${dd>0?`<div class="ptaunt">${esc(taunt(k,o,dd,seed()+1))}</div>`:''}
+  <div class="top">
+    <h2 style="font-size:24px;color:var(--c)">${esc(p.nome)}</h2>
+    <div class="stats">
+      <div><span>Guardado</span><b>${brl(s)}</b></div>
+      <div><span>Falta</span><b>${brl(TOTAL-s)}</b></div>
+      <div><span>Progresso</span><b>${Math.floor(s/TOTAL*100)}%</b></div>
+    </div>
+    <div class="acts">
+      <button class="btn" id="sortear" ${p.marcados.length>=200||ro?'disabled':''}>Sortear número</button>
+      <button class="btn ghost" id="desfazer" ${p.marcados.length&&!ro?'':'disabled'}>Desfazer último</button>
+    </div>
+  </div>
+  <div class="tables${ro?' lockd':''}">${tabela(k)}</div>
+  <div class="hist"><h3>Conquistas de ${esc(p.nome)}</h3><div class="badges">${BADGES.map(b=>`<div class="badge ${b[2](p,s)?'got':''}"><b>${b[0]}</b>${b[1]}</div>`).join('')}</div></div>
+  <div class="hist"><h3>Últimos depósitos</h3>${hist.length?`<ol>${hist.map(n=>`<li><b>${brl(n)}</b></li>`).join('')}</ol>`:'<p style="margin:0;color:var(--soft)">Nenhum depósito ainda. Toque num número ou use “Sortear número” e saia na frente.</p>'}</div>`;
+}
+
+function render(){renderTop();renderPerson()}
+
+let pend=0;
+async function salvar(k){
+  if(!sb||k!==mySlot&&!(jog[me]&&jog[me].slot===k))return;
+  const row={user_id:me,slot:k,nome:st[k].nome,marcados:st[k].marcados,datas:st[k].datas||{},desde:jog[me]&&jog[me].desde||Date.now()};
+  jog[me]={...row,uid:me};pend++;
+  const {error}=await sb.from('jogadores').upsert(row);
+  pend--;
+  if(error){toast(error.code==='23505'?'Esse lugar já foi escolhido pela outra pessoa.':'Não foi possível salvar: '+error.message);delete jog[me];carregarJog()}
+}
+
+function toggle(k,n){
+  if(!podeMarcar(k)){toast(lock&&!mySlot?'Primeiro escolha quem você é.':'Você só pode marcar na sua tabela.');return}
+  const m=st[k].marcados,i=m.indexOf(n);st[k].datas=st[k].datas||{};
+  if(i>=0){m.splice(i,1);delete st[k].datas[n];lastMark[k]=null;toast('Desmarcado: '+brl(n))}
+  else{const b0=medalhas(k);m.push(n);st[k].datas[n]=Date.now();lastMark[k]=n;toast(medalhas(k)>b0?st[k].nome+' ganhou uma conquista!':'Depositado: '+brl(n))}
+  render();salvar(k);
+}
+
+function show(n){
+  if(!['placar','numeros','mes','ajustes'].includes(n))n='placar';
+  document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!=='s-'+n);
+  document.querySelectorAll('.nav button').forEach(b=>b.dataset.s===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.s){location.hash=t.dataset.s;show(t.dataset.s);return}
+  if(t.id==='sair'){sb&&sb.auth.signOut().then(()=>location.reload());return}
+  if(t.dataset.k){cur=t.dataset.k;render();return}
+  if(t.dataset.n){toggle(cur,+t.dataset.n);return}
+  if(t.dataset.eu){const k=t.dataset.eu;if(dono[k]&&dono[k]!==me){toast('Esse lugar já foi escolhido.');return}
+    jog[me]={...limpa(st[k],st[k].nome),uid:me,slot:k,desde:Date.now()};montar();render();salvar(k);toast('Pronto! Agora você é '+st[k].nome+'.');return}
+  if((t.id==='sortear'||t.id==='desfazer')&&!podeMarcar(cur))return;
+  if(t.id==='sortear'){
+    const set=new Set(st[cur].marcados),livres=[];
+    for(let i=1;i<=200;i++)if(!set.has(i))livres.push(i);
+    if(livres.length)toggle(cur,livres[Math.floor(Math.random()*livres.length)]);
+  }
+  if(t.id==='desfazer'){
+    const n=st[cur].marcados.pop();lastMark[cur]=null;if(n!=null&&st[cur].datas)delete st[cur].datas[n];
+    if(n!=null){toast('Desfeito: '+brl(n));render();salvar(cur)}
+  }
+});
+let nt;
+async function salvarCfg(){
+  if(!sb)return;
+  const {error}=await sb.from('config').upsert({id:1,prazo:cfg.prazo||null,premios:cfg.premios});
+  if(error)toast('Não foi possível salvar: '+error.message);
+}
+document.addEventListener('change',e=>{if(e.target.id==='prazo'){cfg.prazo=e.target.value;salvarCfg();renderTop()}});
+function tick(){
+  if(!cfg.prazo){$('cd2').innerHTML='';$('res').textContent='Escolha a data do prazo final.';$('cd').textContent='Prazo final: ainda sem data. Escolha no cartão “Prazo final”.';return}
+  const[y,m,d]=cfg.prazo.split('-').map(Number),fim=new Date(y,m-1,d,23,59,59),ms=fim-Date.now();
+  const dt=new Date(y,m-1,d).toLocaleDateString('pt-BR');
+  if(ms<=0){const a=soma('p1'),b=soma('p2'),w=a===b?null:(a>b?'p1':'p2');
+    const t=w?'Fim do prazo! '+st[w].nome+' venceu a disputa com '+brl(Math.max(a,b))+'.':'Fim do prazo! Deu empate.';
+    $('cd2').innerHTML='';$('res').textContent=t;$('cd').textContent=t;return}
+  const D=Math.floor(ms/864e5),H=Math.floor(ms%864e5/36e5),M=Math.floor(ms%36e5/6e4);
+  $('cd2').innerHTML=[[D,'dias'],[H,'horas'],[M,'min']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  $('res').textContent='Até '+dt+'. Por enquanto, '+(soma('p1')===soma('p2')?'está empatado.':st[soma('p1')>soma('p2')?'p1':'p2'].nome+' venceria.');
+  $('cd').innerHTML='Prazo final: <b>'+D+' dias, '+H+' h e '+M+' min</b> (até '+dt+')';
+}
+setInterval(tick,30000);
+document.addEventListener('input',e=>{
+  if(e.target.id==='premio'){cfg.premios[mk(new Date())]=e.target.value.trim();clearTimeout(nt);nt=setTimeout(()=>{salvarCfg();renderTop()},600);return}
+  const k=e.target.id==='nome-p1'?'p1':e.target.id==='nome-p2'?'p2':null;if(!k||!podeMarcar(k))return;
+  st[k].nome=e.target.value.trim()||(k==='p1'?'Pessoa 1':'Pessoa 2');
+  render();clearTimeout(nt);nt=setTimeout(()=>salvar(k),600);
+});
+
+render();
+let sb=null;
+async function carregarJog(){
+  const {data,error}=await sb.from('jogadores').select('*');
+  if(error){$('status').textContent='Não foi possível carregar: '+error.message;return}
+  const mine=pend>0?jog[me]:null;
+  for(const x in jog)delete jog[x];
+  data.forEach(r=>{if(r.slot==='p1'||r.slot==='p2')jog[r.user_id]={uid:r.user_id,slot:r.slot,nome:r.nome,marcados:r.marcados||[],datas:r.datas||{},desde:Number(r.desde)||0}});
+  if(mine)jog[me]=mine;
+  montar();render();
+  $('status').textContent='Salvo e compartilhado: o que um marcar, o outro vê na hora.';
+}
+async function carregarCfg(){
+  const {data}=await sb.from('config').select('*').eq('id',1).maybeSingle();
+  if(data&&document.activeElement!==$('premio')){cfg.prazo=data.prazo||'';cfg.premios=data.premios||{}}
+  renderTop();
+}
+async function iniciar(user){
+  me=user.id;lock=true;$('login').hidden=true;
+  $('memail').textContent=user.email||'';$('quem').textContent=user.email||'';
+  await Promise.all([carregarJog(),carregarCfg()]);
+  sb.channel('disputa')
+    .on('postgres_changes',{event:'*',schema:'public',table:'jogadores'},()=>carregarJog())
+    .on('postgres_changes',{event:'*',schema:'public',table:'config'},()=>carregarCfg())
+    .subscribe();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){carregarJog();carregarCfg()}});
+  if(!mySlot)show('numeros');
+}
+function lmsg(t){$('lmsg').textContent=t}
+async function entrar(criar){
+  const email=$('lemail').value.trim(),password=$('lsenha').value;
+  if(!email||password.length<6){lmsg('Preencha o email e uma senha com pelo menos 6 caracteres.');return}
+  lmsg(criar?'Criando conta…':'Entrando…');
+  const r=criar?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email,password});
+  if(r.error){lmsg(r.error.message==='Invalid login credentials'?'Email ou senha incorretos.':/not allowed|disabled/i.test(r.error.message)?'Novas contas estão fechadas: esta disputa já tem seus dois jogadores.':'Erro: '+r.error.message);return}
+  if(criar&&!r.data.session){lmsg('Conta criada! Abra o email de confirmação que enviamos e depois volte aqui para entrar.');return}
+  iniciar(r.data.user);
+}
+$('lform').addEventListener('submit',e=>{e.preventDefault();entrar(false)});
+$('lcriar').addEventListener('click',()=>entrar(true));
+(async()=>{
+  if(!window.supabase||!SUPABASE_URL||!SUPABASE_KEY||SUPABASE_URL.includes('COLE')){
+    $('login').hidden=false;lmsg('O app ainda não foi configurado: coloque a URL e a chave do Supabase no início do arquivo index.html (veja o guia).');$('lform').querySelectorAll('input,button').forEach(x=>x.disabled=true);return}
+  sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const {data}=await sb.auth.getSession();
+  if(data.session)iniciar(data.session.user);else $('login').hidden=false;
+})();
+}
+</script>
+</body>
+</html>
